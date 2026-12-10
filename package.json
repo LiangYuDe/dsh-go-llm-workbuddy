@@ -1,0 +1,69 @@
+{
+  "name": "dsh-go-llm-workbuddy",
+  "version": "0.1.7",
+  "private": true,
+  "description": "WorkBuddy 中国区模型接入 DSH，并在 dsh-go App 里显示原生状态条与面板",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node ../dsh-Go/sdk/plugin-kit/bin/check.mjs . --load"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "WorkBuddy", "en": "WorkBuddy" },
+    "icon": "model",
+    "contributes": {
+      "composer.strip": [
+        { "id": "status", "icon": "model", "panel": "workbuddy" }
+      ],
+      "composer.actions": [
+        {
+          "id": "refresh-models",
+          "label": { "zh": "刷新模型", "en": "Reload" },
+          "icon": "refresh"
+        }
+      ],
+      "panels": [
+        {
+          "id": "workbuddy",
+          "title": { "zh": "WorkBuddy", "en": "WorkBuddy" },
+          "icon": "model",
+          "placement": ["session.tab", "features"]
+        }
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-credentials": ">=0.2.1-rc.2 <0.3.0-0",
+    "@deepseek-ai/dsh-launch-environment": ">=0.2.1-rc.2 <0.3.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.1-rc.2 <0.3.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.1-rc.2 <0.3.0-0",
+    "@deepseek-ai/schemastery": ">=3.19.0",
+    "@earendil-works/pi-ai": ">=1.3.0"
+  }
+}
+
+
+
+
+

@@ -1,0 +1,8 @@
+# 安装产物与本地链接
+node_modules/
+*.tgz
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store

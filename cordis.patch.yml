@@ -1,0 +1,5 @@
+# 装载层：把本包挂进 profile 的插件列表。
+# 注意 id 与 package.json name 不必相同，但 name 必须等于包名，否则 Loader 解析不到入口。
+- insert:
+    - id: llm-workbuddy-dshgo
+      name: dsh-go-llm-workbuddy
